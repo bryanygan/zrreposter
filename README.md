@@ -46,8 +46,20 @@ All of a post's images are placed in the single initial thread message. If a pos
 
 1. Push this repo to GitHub and create a Railway project from it.
 2. In Railway → your service → **Variables**, set: `DISCORD_APPLICAION_ID`, `DISCORD_PUBLIC_KEY`, `DISCORD_BOT_TOKEN`. (Do **not** commit `.env` — it is git-ignored.)
-3. Deploy. Railway runs the `startCommand` in `railway.json` (Node directly rather than `npm start`, which would keep an extra ~60 MB npm process running; keep its flags in sync with the `start` script); the bot connects to Discord and auto-registers its slash commands on startup — no separate deploy step needed.
+3. Deploy. Railway runs the `start` command set in `.railway/railway.ts` (Node directly rather than `npm start`, which would keep an extra ~60 MB npm process running; keep its flags in sync with the `start` script); the bot connects to Discord and auto-registers its slash commands on startup — no separate deploy step needed.
 4. Railway assigns a `PORT`; the bot starts a small HTTP liveness endpoint on it. No public domain is required for the bot to work.
+
+### Changing Railway settings
+
+Build, start and restart settings live in `.railway/railway.ts`. Pushing does not apply edits to that file; with an up-to-date Railway CLI (`railway upgrade`), run:
+
+```bash
+npm install --prefix .railway   # first time only
+railway config plan             # preview
+railway config apply            # apply to Railway
+```
+
+Variables and secrets are managed in the Railway dashboard, not in this file.
 
 ## Configured servers
 
