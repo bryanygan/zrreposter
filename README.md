@@ -46,7 +46,7 @@ All of a post's images are placed in the single initial thread message. If a pos
 
 1. Push this repo to GitHub and create a Railway project from it.
 2. In Railway → your service → **Variables**, set: `DISCORD_APPLICAION_ID`, `DISCORD_PUBLIC_KEY`, `DISCORD_BOT_TOKEN`. (Do **not** commit `.env` — it is git-ignored.)
-3. Deploy. Railway runs `npm start` (see `railway.json`); the bot connects to Discord and auto-registers its slash commands on startup — no separate deploy step needed.
+3. Deploy. Railway runs the `startCommand` in `railway.json` (Node directly rather than `npm start`, which would keep an extra ~60 MB npm process running; keep its flags in sync with the `start` script); the bot connects to Discord and auto-registers its slash commands on startup — no separate deploy step needed.
 4. Railway assigns a `PORT`; the bot starts a small HTTP liveness endpoint on it. No public domain is required for the bot to work.
 
 ## Configured servers

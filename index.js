@@ -1,7 +1,5 @@
 require('dotenv').config();
 const {
-  Client,
-  GatewayIntentBits,
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
@@ -10,6 +8,7 @@ const {
 } = require('discord.js');
 const { SERVERS, COMMANDS } = require('./config');
 const { registerCommands } = require('./commands');
+const { createClient } = require('./lib/client');
 const {
   normalizeTitle,
   parseSince,
@@ -122,14 +121,7 @@ async function repostItem(destForum, item, footerMessage) {
   return skipped + extraSkipped;
 }
 
-const client = new Client({
-  intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent,
-  ],
-  presence: { status: 'invisible' },
-});
+const client = createClient();
 
 async function getForumChannel(guildId, channelId) {
   const guild = await client.guilds.fetch(guildId);
